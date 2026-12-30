@@ -20,3 +20,10 @@ jobs:
 
     - name: Lint
       run: npm run lint
+
+    - name: Check the Twilio CA ESP sample
+      working-directory: Twilio/Twilio-CA-ESP-Sample
+      run: |
+        npm ci
+        npm run lint
+        npm test

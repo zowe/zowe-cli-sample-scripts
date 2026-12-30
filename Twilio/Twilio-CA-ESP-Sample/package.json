@@ -9,6 +9,7 @@
     "upload": "node ./env_scripts/lib/upload.js",
     "load-def": "node ./env_scripts/lib/load-event-definitions.js",
     "send-sms": "node ./env_scripts/lib/twilio-notification.js",
+    "test": "tsc --noEmit && node --test",
     "lint": "eslint config/*.ts env_scripts/src/*.ts"
   },
   "repository": {
@@ -32,8 +33,8 @@
   },
   "dependencies": {
     "@types/handlebars": "^4.1.0",
-    "handlebars": "^4.7.9",
-    "nodemon": "^3.1.3",
+    "handlebars": "^4.7.10",
+    "nodemon": "^3.1.11",
     "ts-node": "^8.3.0",
     "twilio": "^6.4.1",
     "typescript": "^5.5.3"
