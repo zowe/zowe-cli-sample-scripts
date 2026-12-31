@@ -78,7 +78,12 @@ test("watch requests an upload when a JCL file changes", { timeout }, async (t) 
     nodemon.reset();
     process.stdin.pause();
   });
-  assert.equal(await upload, "npm run upload " + file);
+  const command = await upload;
   clearInterval(timer);
+  // Let the nodemon child process end before the assertion.
+  // On Windows, a child process that still runs locks the temporary directory.
   await new Promise(resolve => nodemon.once("exit", resolve));
+  // On Windows, nodemon changes the drive letter to lowercase.
+  const normalize = text => process.platform === "win32" ? text.toLowerCase() : text;
+  assert.equal(normalize(command), normalize("npm run upload " + file));
 });
