@@ -12,7 +12,7 @@
 
 // Script that will send a SMS using the Twilio Service
 import * as config from "config";
-import * as twilio from "twilio";
+import twilio = require("twilio");
 
 const accountSid: string = config.get("twilio.accountSid");
 const authToken: string = config.get("twilio.authToken");

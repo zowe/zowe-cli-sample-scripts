@@ -2,6 +2,7 @@
   "compilerOptions": {
       "declaration": false,
       "module": "commonjs",
+      "allowSyntheticDefaultImports": true,
       "moduleResolution": "node",
       "lib": [
           "esnext"
